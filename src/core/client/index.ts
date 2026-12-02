@@ -56,9 +56,8 @@ export const createTelegramClient = (webApp: TelegramWebApp, options: TelegramCl
   const supports = (method: TelegramMethod): boolean => {
     if (typeof webApp[method] !== 'function' || !supportsVersion(webApp, methodVersions[method])) return false
 
-    // These restrictions can only be enforced locally when the entry point is known.
+    // sendData is tied to the reply keyboard. Clipboard permission is decided by Telegram.
     if (method === 'sendData') return launchMode === 'unknown' || launchMode === 'keyboard'
-    if (method === 'readTextFromClipboard') return launchMode === 'unknown' || launchMode === 'attachment-menu'
     return true
   }
 

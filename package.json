@@ -1,6 +1,6 @@
 {
   "name": "@tgify/app",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "TypeScript SDK and React hooks for Telegram Mini Apps",
   "license": "MIT",
   "author": "IATNAOD",
@@ -33,6 +33,7 @@
   },
   "files": [
     "dist",
+    "CHANGELOG.md",
     "docs/coverage/README.md"
   ],
   "scripts": {

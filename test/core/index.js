@@ -69,6 +69,18 @@ test('supports independent event subscriptions and native action results', async
   assert.equal(await mock.client.actions.showConfirm('Continue?'), false)
 })
 
+test('lets the Telegram client decide clipboard access independently of the launch mode', async () => {
+  const allowed = createMockTelegram({ launchMode: 'menu', responses: { clipboardText: 'probe' } }).client
+  assert.equal(allowed.supports('readTextFromClipboard'), true)
+  assert.equal(await allowed.actions.readTextFromClipboard(), 'probe')
+
+  const denied = createMockTelegram({ launchMode: 'attachment-menu' }).client
+  assert.equal(await denied.actions.readTextFromClipboard(), null)
+
+  const empty = createMockTelegram({ responses: { clipboardText: '' } }).client
+  assert.equal(await empty.actions.readTextFromClipboard(), '')
+})
+
 test('preserves secure storage restore status, and stops waiting when aborted', async () => {
   const mock = createMockTelegram({
     storage: { restorable: { session: 'stored' } },

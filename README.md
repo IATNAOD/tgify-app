@@ -4,6 +4,10 @@ TypeScript SDK for Telegram Mini Apps with hooks for React 18 and 19. Use any
 UI library. Telegram's native controls are accessed through hooks and the core
 client. The package provides ESM, CommonJS, and TypeScript declarations.
 
+```sh
+npm install @tgify/app
+```
+
 Add Telegram's [official script](https://core.telegram.org/bots/webapps#initializing-mini-apps)
 to the document head before the application scripts. For Next.js App Router,
 ensure the script loads before the provider mounts.
@@ -98,8 +102,9 @@ mutations that do not emit an event can be published by calling `client.refresh(
 The guards check method presence and documented client versions. A supported
 method can still require a gesture, a permission, or a particular way of
 opening the app. Pass `launchMode` when you know it. `sendData` is for the reply
-keyboard and takes 1 to 4096 UTF-8 bytes. Clipboard access is restricted to
-the attachment menu and a user gesture. See the [Telegram method reference](https://core.telegram.org/bots/webapps#initializing-mini-apps).
+keyboard and takes 1 to 4096 UTF-8 bytes. Call `readTextFromClipboard` from a
+user gesture. Telegram decides whether the bot has clipboard access. Handle
+`null` when the client withholds the text. See the [Telegram clipboard event](https://core.telegram.org/api/web-events#web-app-read-text-from-clipboard).
 
 Promise wrappers preserve cancellation and denial results such as `false`,
 `null`, or the invoice status `'cancelled'`. They reject with `TelegramAppError`
