@@ -1,0 +1,72 @@
+{
+  "name": "@tgify/app",
+  "version": "0.1.0",
+  "description": "TypeScript SDK and React hooks for Telegram Mini Apps",
+  "license": "MIT",
+  "author": "IATNAOD",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./core": {
+      "import": "./dist/esm/core/index.js",
+      "require": "./dist/cjs/core/index.js"
+    },
+    "./types": {
+      "import": "./dist/esm/types/index.js",
+      "require": "./dist/cjs/types/index.js"
+    },
+    "./server": {
+      "browser": null,
+      "import": "./dist/esm/server/index.js",
+      "require": "./dist/cjs/server/index.js"
+    },
+    "./testing": {
+      "import": "./dist/esm/testing/index.js",
+      "require": "./dist/cjs/testing/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs/coverage/README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "pretest": "npm run build",
+    "test": "node --test test/core/index.js test/server/index.js test/react/index.js && npm run test:types",
+    "test:types": "tsc --noEmit --strict --exactOptionalPropertyTypes --module NodeNext --target ES2019 test/types/index.ts",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/react": "^18.3.0",
+    "jsdom": "^26.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "~5.9.3"
+  },
+  "keywords": [
+    "telegram",
+    "mini-apps",
+    "webapp",
+    "react",
+    "tgify"
+  ]
+}
